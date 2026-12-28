@@ -1,9 +1,9 @@
 # Changelog
 
-## [2026-12-28] - Daily Log - geap agents: pyasn1 and joserfc CVE fixes
+## [2026-12-28] - Daily Log - geap agents: pyasn1, joserfc and OpenTelemetry CVE fixes, google-adk 2.14.1
 
 - **geap-agent-simple, geap-agent-secured**: `app/requirements.txt` recompiled with `uv pip compile --upgrade-package` — `pyasn1` 0.6.4 → 0.6.5 (CVE-2026-119194 to CVE-2026-119197, HIGH) and `joserfc` 1.7.5 → 1.7.6 (CVE-2026-119284, MEDIUM). Both locks are fixed together because Trivy fails until every flagged lock is fixed, so the per-directory Dependabot PRs (#8, #12, #15) could never turn green.
-- **geap-agent-simple, geap-agent-secured**: `opentelemetry-api` stays at 1.42.1 here — `google-adk==2.10.0` requires `<=1.42.1`; the fix needs `google-adk` 2.14.0 or later and is handled in a separate change.
+- **geap-agent-simple, geap-agent-secured**: `google-adk` 2.10.0 → 2.14.1, `google-genai` 2.26.0 → 2.30.1 and the OpenTelemetry packages 1.42.1 → 1.45.2 (CVE-2026-114603 and CVE-2026-126360 in `opentelemetry-api`, MEDIUM). `google-adk` 2.14.0 is the first release that allows `opentelemetry-api` 1.45.2, so the fix could not be a lock-only bump. Since 2.13.0, ADK telemetry follows the OTel GenAI semantic conventions by default and emits no `call_llm` span; `ADK_TELEMETRY_SCHEMA_VERSION_OPT_IN=otel_semconv_1_36` restores the previous format. Checked offline with a faked model and faked Agent Engine APIs (sessions, sandbox, trace export), not on a deployed Agent Runtime.
 
 ## [2026-10-29] - Daily Log - geap agents: aiohttp, certifi and authlib CVE fixes
 
