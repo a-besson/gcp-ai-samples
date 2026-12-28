@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026-12-28] - Daily Log - geap agents: pyasn1 and joserfc CVE fixes
+
+- **geap-agent-simple, geap-agent-secured**: `app/requirements.txt` recompiled with `uv pip compile --upgrade-package` — `pyasn1` 0.6.4 → 0.6.5 (CVE-2026-119194 to CVE-2026-119197, HIGH) and `joserfc` 1.7.5 → 1.7.6 (CVE-2026-119284, MEDIUM). Both locks are fixed together because Trivy fails until every flagged lock is fixed, so the per-directory Dependabot PRs (#8, #12, #15) could never turn green.
+- **geap-agent-simple, geap-agent-secured**: `opentelemetry-api` stays at 1.42.1 here — `google-adk==2.10.0` requires `<=1.42.1`; the fix needs `google-adk` 2.14.0 or later and is handled in a separate change.
+
 ## [2026-10-29] - Daily Log - geap agents: aiohttp, certifi and authlib CVE fixes
 
 - **geap-agent-simple, geap-agent-secured**: `app/requirements.txt` recompiled with `uv pip compile --upgrade-package` — `aiohttp` 3.14.3 → 3.14.5 (HIGH CVEs) and `certifi` 2026.7.22 → 2026.10.23 (GHSA-6q48-6c7w-9gw2, CRITICAL). Both packages are fixed together because Trivy fails until every flagged package is fixed, so the individual Dependabot PRs (#3, #4) could never turn green.
